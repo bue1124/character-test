@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7f3">
+<title>灵魂名片 · 找到你的性格原型</title>
+<style>
+:root{--bg:#f5f7f3;--paper:#fff;--ink:#24312b;--muted:#78847c;--green:#668875;--green2:#e8f0e9;--line:#e7ece7;--gold:#c49b62}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer}.wrap{max-width:760px;margin:auto;padding:24px 18px 60px}.brand{font-size:13px;letter-spacing:.18em;color:var(--green);font-weight:700}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 12px 40px rgba(40,65,48,.045)}
+.hero{text-align:center;padding:26px 0 16px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.16em;font-weight:700}.hero h1{font-size:clamp(34px,8vw,54px);line-height:1.2;margin:14px 0 16px;letter-spacing:.04em}.hero p{color:var(--muted);max-width:490px;margin:0 auto 26px;font-size:15px}.ornament{width:66px;height:66px;border-radius:22px;background:var(--green2);display:grid;place-items:center;margin:0 auto 20px;font-size:30px}
+.primary{border:0;background:var(--green);color:white;padding:13px 30px;border-radius:99px;font-weight:650;box-shadow:0 6px 16px rgba(73,112,87,.18);transition:.2s}.primary:hover{transform:translateY(-1px);background:#557963}.subnote{font-size:12px;color:#9aa39c;margin-top:18px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.feature{background:#f8faf7;border-radius:14px;padding:13px 8px;text-align:center;font-size:12px;color:var(--muted)}.feature b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.hidden{display:none!important}.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:13px}.progress{height:5px;background:#edf1ed;border-radius:99px;overflow:hidden;margin-bottom:28px}.bar{height:100%;width:0;background:var(--green);transition:width .25s}
+.qtitle{font-size:clamp(22px,5vw,29px);line-height:1.45;margin:0 0 10px}.qdesc{font-size:14px;color:var(--muted);margin:0 0 24px}.options{display:grid;gap:11px}.option{width:100%;text-align:left;border:1px solid var(--line);background:white;padding:16px 17px;border-radius:15px;color:var(--ink);display:flex;gap:13px;align-items:flex-start;transition:.18s}.option:hover{border-color:#9db5a3;background:#fbfdfb}.letter{width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:#f0f4f0;color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:700}.option span:last-child{font-size:15px;line-height:1.5}.nav{display:flex;justify-content:space-between;margin-top:24px}.ghost{border:1px solid var(--line);background:white;color:var(--muted);padding:10px 18px;border-radius:99px}.ghost:disabled{opacity:.35;cursor:not-allowed}
+.result-kicker{text-align:center;color:var(--green);font-size:12px;letter-spacing:.15em;font-weight:700}.result-title{text-align:center;font-size:30px;margin:8px 0 4px}.result-intro{text-align:center;color:var(--muted);font-size:14px;margin:0 0 25px}.main-match{background:linear-gradient(135deg,#f3f7f2,#fbfcfa);border:1px solid #e6eee6;border-radius:20px;padding:23px;text-align:center}.avatar{width:72px;height:72px;border-radius:24px;background:#e5eee6;display:grid;place-items:center;margin:0 auto 12px;font-size:34px}.match-label{font-size:12px;color:var(--green);letter-spacing:.12em}.main-match h2{font-size:25px;margin:5px 0}.subtitle{font-size:13px;color:var(--muted)}.story{font-size:15px;line-height:1.85;text-align:left;margin:18px 0 0}
+.section-title{font-size:17px;margin:26px 0 12px}.traits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:13px}.trait{background:white;border:1px solid #e3ebe3;border-radius:99px;padding:5px 11px;font-size:12px;color:#587361}
+.ranklist{display:grid;gap:10px}.rank{display:flex;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:14px;padding:13px}.ranknum{font-size:13px;color:var(--green);font-weight:700;width:24px}.rankemoji{font-size:23px}.rankinfo{flex:1}.rankinfo b{display:block;font-size:14px}.rankinfo small{color:var(--muted)}.score{font-size:13px;color:var(--green);font-weight:700}
+.dimensions{display:grid;gap:13px}.dimrow{display:grid;grid-template-columns:82px 1fr 34px;gap:10px;align-items:center;font-size:13px}.track{height:7px;background:#edf1ed;border-radius:99px;overflow:hidden}.fill{height:100%;background:#83a18c;border-radius:99px}
+.analysis{background:#f8faf7;border-radius:16px;padding:18px;font-size:14px;line-height:1.9;color:#4d5b52}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:25px}.foot{text-align:center;color:#a0aaa2;font-size:11px;margin-top:24px}
+@media(max-width:480px){.wrap{padding:18px 13px 42px}.top{margin-bottom:20px}.panel{border-radius:20px}.features{gap:7px}.feature{padding:11px 5px}.dimrow{grid-template-columns:75px 1fr 30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">SOUL CARD · 灵魂名片</div><div class="tag">自我探索小测试</div></div>
+  <section id="home" class="panel">
+    <div class="hero">
+      <div class="ornament">✦</div>
+      <div class="eyebrow">A LITTLE JOURNEY TO YOURSELF</div>
+      <h1>你是哪一种<br>灵魂原型？</h1>
+      <p>从日常选择里，发现你更接近哪一种思考方式、行动风格与生命热情。没有标准答案，凭第一感觉选择就好。</p>
+      <button class="primary" id="start">开始测试</button>
+      <div class="subnote">约 3 分钟 · 16 道轻松情境题 · 即时生成结果</div>
+    </div>
+    <div class="features">
+      <div class="feature"><b>16 道题</b>轻松作答</div>
+      <div class="feature"><b>6 个维度</b>观察偏好</div>
+      <div class="feature"><b>24 种原型</b>发现相似之处</div>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="qhead"><span id="qcounter">问题 1 / 16</span><span id="qpercent">6%</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <h2 class="qtitle" id="qtitle"></h2><p class="qdesc" id="qdesc">选一个最接近你真实反应的答案，不用纠结。</p>
+    <div class="options" id="options"></div>
+    <div class="nav"><button class="ghost" id="prev">上一题</button><button class="ghost" id="next" disabled>下一题</button></div>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <div class="result-kicker">YOUR SOUL CARD</div>
+    <h1 class="result-title">你的灵魂名片</h1>
+    <p class="result-intro">这不是给你贴标签，而是提供一个认识自己的新视角。</p>
+    <div class="main-match" id="mainmatch"></div>
+    <h3 class="section-title">另外两位与你相似的人物</h3>
+    <div class="ranklist" id="ranklist"></div>
+    <h3 class="section-title">你的六维倾向</h3>
+    <div class="dimensions" id="dimensions"></div>
+    <h3 class="section-title">你是一个怎样的人？</h3>
+    <div class="analysis" id="personality"></div>
+    <h3 class="section-title">为你制定的成功行动指南</h3>
+    <div class="analysis" id="analysis"></div>
+    <h3 class="section-title">写给未来的你</h3>
+    <div class="analysis" id="encouragement"></div>
+    <div class="actions"><button class="primary" id="restart">重新测试</button><button class="ghost" id="copy">复制结果</button></div>
+    <div class="foot">本测试为娱乐与自我探索内容，人物原型依据公开经历进行创作性归纳，不构成心理诊断或专业测评。</div>
+  </section>
+  <div class="foot">SOUL CARD · 认识自己，从一个小小的选择开始</div>
+</div>
+<script>
+const dims=["探索开放","理性思辨","行动驱动","创造表达","人际连接","情绪韧性"];
+// Each option contributes a balanced six-dimensional preference vector.
+// Answers are accumulated independently; there is no fixed/default personality.
+const questions=[
+["周末突然空出半天，你更想？",["去一条没走过的街区随便逛逛","找个安静地方，把最近想不通的事理清","把拖了很久的小计划马上做掉","拍照、听歌或做点有趣的小创作"]],
+["朋友发来一条很有争议的观点，你通常？",["顺着它去找更多新鲜的信息","先问：证据是什么？逻辑成立吗？","想想这件事会带来什么实际影响","从不同人的感受和立场理解它"]],
+["走进一家陌生咖啡店，你最先注意？",["菜单上有没有没尝过的东西","店里的动线、价格和出品是否合理","有没有适合坐下来做事的位置","空间的氛围、音乐和设计感"]],
+["临时计划被打乱，你会？",["把变化当成探索新路线的机会","先分析原因，再重新安排","迅速确定替代方案，继续推进","先照顾好自己和同行者的情绪"]],
+["收到一份复杂任务，你第一步会？",["先了解背景，看看有没有新方法","拆解问题，建立清晰框架","列出行动清单，马上开始","想想怎样做得更有意思、更有感染力"]],
+["旅行时遇到一整天空闲，你倾向？",["去当地小巷和冷门地点探索","研究地图、历史和路线信息","挑一个目标，安排好后出发","找当地人聊天，感受真实生活"]],
+["团队讨论陷入僵局，你更可能？",["提出一个之前没人想到的方向","把分歧拆开，找出关键事实","明确下一步任务，让事情动起来","让每个人都有机会表达和被理解"]],
+["手机相册里照片太多，你会？",["翻看旧照片，顺便发现新的兴趣","按时间、地点或主题整理","挑出重要照片，快速清理","做成相册、拼图或分享给朋友"]],
+["面对一个新软件，你通常？",["先到处点点，探索隐藏功能","看懂原理和设置后再使用","直接拿它解决眼前的问题","尝试用它做出有个人风格的东西"]],
+["朋友心情不好来找你，你更自然的反应？",["陪他换个环境，看看别的可能","帮他梳理事情的来龙去脉","一起想办法，解决眼前困难","认真倾听，让他感到被接住"]],
+["如果要学一项新技能，你最看重？",["能打开怎样的新世界","能否建立系统、真正理解","能否尽快用起来并看到成果","能否表达自己、创造作品"]],
+["排队时发现前面流程很混乱，你会？",["观察一下有没有更有趣的解决方式","判断问题出在哪里、规则是否合理","主动询问并推动流程变顺","留意大家的感受，避免冲突升级"]],
+["做完一件重要的事后，你最满足于？",["自己因此看见了更大的世界","终于弄懂了一个复杂问题","把想法变成了真实成果","留下了有温度、有风格的东西"]],
+["遇到连续几天不顺利，你通常？",["换个角度，寻找新的可能","复盘原因，避免重复犯错","调整节奏，先完成最重要的一步","给自己一点时间，再慢慢恢复"]],
+["在一群新朋友中，你通常？",["对不同背景的人和故事感到好奇","先观察交流方式，找到共同话题","主动发起活动或具体安排","关注谁比较安静，主动让对方融入"]],
+["如果给未来的自己留一句话，你更想写？",["别停止好奇，世界还很大","保持清醒，持续学习和思考","勇敢行动，别只停留在计划里","保持真诚，也别忘了热爱与感受"]]
+];
+// Four answer profiles per question; each row is a six-dimensional contribution.
+const vectors=[
+[[3,0,0,1,0,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,3,1,0]],
+[[2,1,0,0,1,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,1,3,1]],
+[[2,0,0,1,0,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,3,1,0]],
+[[2,0,1,0,0,1],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,1,3,2]],
+[[2,1,0,0,0,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,3,1,0]],
+[[3,0,0,0,1,0],[1,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,1,3,1]],
+[[2,0,1,1,0,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,1,3,2]],
+[[1,0,0,2,0,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,2,3,0]],
+[[3,0,0,1,0,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,3,1,0]],
+[[1,0,0,0,2,1],[0,2,0,0,1,2],[0,0,3,0,1,1],[0,0,0,1,3,2]],
+[[3,0,0,0,0,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,3,1,0]],
+[[1,1,1,0,0,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,0,3,2]],
+[[1,0,0,1,0,0],[0,3,0,0,0,1],[0,0,3,0,0,1],[0,0,0,3,1,0]],
+[[1,0,0,0,0,2],[0,3,0,0,0,2],[0,0,3,0,0,2],[0,0,0,0,1,3]],
+[[2,0,0,0,1,0],[0,2,0,0,1,1],[0,0,3,0,1,0],[0,0,0,1,3,1]],
+[[2,0,0,0,0,1],[0,3,0,0,0,2],[0,0,3,0,0,1],[0,0,0,2,2,2]]
+];
+const people=[
+["阿尔伯特·爱因斯坦","物理学家","🪐",[3,3,1,2,0,2],"他以好奇心追问世界的底层规律，也愿意用想象力挑战习以为常的答案。","善于独立思考、追根究底，常从看似不相关的线索中建立联系。"],
+["玛丽·居里","科学家","⚗️",[2,3,3,0,1,3],"她长期专注于科学研究，在困难与不确定中坚持探索，推动了放射性研究的发展。","重视证据与长期投入，能在压力中保持专注和韧性。"],
+["列奥纳多·达·芬奇","艺术家与发明家","🎨",[3,2,1,3,0,1],"他在绘画、工程、解剖与自然观察之间自由穿梭，展现出跨领域的创造力。","好奇心旺盛，擅长把观察、想象与不同领域的知识结合起来。"],
+["艾达·洛夫莱斯","数学家","💻",[2,3,1,3,0,2],"她洞察到计算机器不只处理数字，也可能处理符号与音乐，留下了早期计算思想。","兼具逻辑与想象，喜欢理解系统，也乐于设想技术的新用途。"],
+["简·古道尔","灵长类动物学家","🐒",[3,1,1,0,3,3],"她以长期细致的野外观察改变了人们对黑猩猩行为的认识，也持续推动动物保护。","耐心、敏锐且富有同理心，愿意为了重要的事长期投入。"],
+["卡尔·萨根","天文学家与科普作家","🌌",[3,3,0,2,2,1],"他用清晰而富有诗意的表达，把宇宙科学带给大众，激发人们对未知的好奇。","热爱探索与求证，也擅长把复杂知识讲得生动易懂。"],
+["史蒂夫·乔布斯","企业家","🍎",[2,1,3,3,1,1],"他将技术、设计与产品体验结合，推动个人电脑、音乐设备和智能手机的发展。","重视愿景与体验，行动果断，对作品的表达和细节有强烈要求。"],
+["萨提亚·纳德拉","企业管理者","🌱",[2,2,2,0,3,3],"他强调成长型思维与同理心，推动微软在云计算和人工智能领域转型。","善于倾听、协作和持续学习，能够在变化中推动组织前进。"],
+["奥普拉·温弗瑞","主持人与制作人","🎙️",[1,0,1,2,3,3],"她通过访谈与媒体事业连接不同人生故事，并长期投入教育和公益项目。","擅长理解他人、建立连接，也有把个人经历转化为影响力的能力。"],
+["华特·迪士尼","创意企业家","🏰",[2,1,3,3,2,1],"他把故事、动画与沉浸式体验结合，建立了具有广泛影响力的娱乐品牌。","想象力丰富，愿意把创意组织成团队项目并一步步实现。"],
+["宫崎骏","动画导演","🍃",[2,0,1,3,2,2],"他的动画以细腻的人物、自然意象和复杂情感著称，创造了独特的想象世界。","感受细腻，重视表达与人文关怀，能把观察沉淀为作品。"],
+["弗里达·卡罗","画家","🌺",[1,0,0,3,1,3],"她以强烈而独特的自画像表达身份、身体经验与内心世界，形成鲜明艺术语言。","情感表达直接而有力量，能把个人体验转化为创造力。"],
+["玛雅·安吉洛","诗人与作家","🕊️",[1,1,0,3,3,3],"她以诗歌、回忆录和演讲表达尊严、希望与平等，作品影响了许多读者。","富有语言感染力与同理心，能在经历中找到表达和鼓舞他人的力量。"],
+["威廉·莎士比亚","剧作家","🎭",[2,1,0,3,2,1],"他的戏剧深入描绘人性、欲望与冲突，丰富了英语文学与戏剧传统。","善于观察人性和关系，能用创造性的方式表达复杂情绪。"],
+["阿加莎·克里斯蒂","小说家","🔎",[1,3,1,3,0,1],"她以精巧的线索布局和反转闻名，塑造了许多经典侦探故事。","观察细致、逻辑敏锐，喜欢从细节中寻找隐藏的联系。"],
+["大卫·爱登堡","自然纪录片制作人","🦋",[3,1,1,2,2,2],"他通过长期纪录片创作，让全球观众看见自然生态的多样与脆弱。","好奇、耐心，善于把知识转化为公众理解与行动。"],
+["塞雷娜·威廉姆斯","网球运动员","🎾",[0,0,3,0,1,3],"她以强大的竞技能力和长期训练取得卓越成绩，也持续推动女性运动员的可见度。","目标感强、执行力高，面对压力仍能保持竞争状态。"],
+["梅西","足球运动员","⚽",[0,1,3,1,2,3],"他凭借敏锐的场上判断、技术和团队配合，成为现代足球的重要代表。","行动与直觉结合，善于在团队中捕捉机会并稳定发挥。"],
+["羽生结弦","花样滑冰运动员","⛸️",[1,1,3,2,0,3],"他以高度自律、艺术表现力和对技术细节的追求，留下许多标志性表演。","自我要求高，兼具执行力与审美表达，能在挫折后调整再出发。"],
+["泰勒·斯威夫特","创作歌手","🎼",[1,0,1,3,3,2],"她以叙事性创作和持续的音乐风格探索建立个人表达，也与听众形成情感连接。","擅长把情绪与经历转化为作品，重视表达、沟通和成长。"],
+["基努·里维斯","演员","🌿",[0,0,1,1,2,3],"他以多样角色和低调的公众形象受到关注，也常被报道参与慈善与团队合作。","温和、坚韧，重视人与人之间的尊重，面对变化保持平和。"],
+["简·奥斯汀","小说家","📚",[1,2,0,3,2,2],"她以敏锐幽默的笔触描写日常社交、情感与社会关系，作品至今仍被阅读。","观察力强，善于洞察关系中的细节，并以细腻方式表达观点。"],
+["尼古拉·特斯拉","发明家","⚡",[3,3,1,2,0,1],"他在交流电系统等领域作出重要贡献，以大胆构想和工程探索闻名。","想象力与技术思维并重，喜欢追逐新思路和未被解决的问题。"],
+["米歇尔·奥巴马","律师与公共倡导者","🌻",[1,1,2,0,3,3],"她关注教育、健康与青年发展，通过公共表达和倡议项目影响社会议题。","善于沟通协作，重视个人成长，也愿意把影响力用于支持他人。"]
+];
+const $=id=>document.getElementById(id);let index=0,answers=Array(questions.length).fill(null),lastResult=null;
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function renderQ(){const q=questions[index];$("qcounter").textContent=`问题 ${index+1} / ${questions.length}`;$("qpercent").textContent=`${Math.round((index+1)/questions.length*100)}%`;$("bar").style.width=`${(index+1)/questions.length*100}%`;$("qtitle").textContent=q[0];$("options").innerHTML="";
+q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${v}</span>`;if(answers[index]===i){b.style.borderColor="#7d9e86";b.style.background="#f5f9f5"}b.onclick=()=>{answers[index]=i;renderQ()};$("options").appendChild(b)});
+$("prev").disabled=index===0;$("next").disabled=answers[index]===null;$("next").textContent=index===questions.length-1?"查看我的结果":"下一题";}
+function calc(){let raw=Array(6).fill(0);answers.forEach((a,i)=>vectors[i][a].forEach((v,d)=>raw[d]+=v));const max=questions.length*3;let profile=raw.map(v=>v/max*100);
+ // Standardized Euclidean similarity; each prototype remains eligible and scores are not tied to array order.
+ const scored=people.map((p,i)=>{let dist=0;for(let d=0;d<6;d++){const delta=profile[d]-p[3][d]/3*100;dist+=delta*delta;}return {p,i,dist,sim:100/(1+Math.sqrt(dist)/42)}});
+ scored.sort((a,b)=>a.dist-b.dist || a.i-b.i);return {raw,profile,scored};}
+const dimActions=[
+ {verb:"主动接触陌生领域、提出新问题",strength:"你对未知保有开放态度，愿意走出熟悉的路线。你容易从新鲜经历中获得灵感，也能注意到别人忽略的可能性。",practice:"每周探索一个新主题，并记下三个真正想弄明白的问题。"},
+ {verb:"拆解问题、核对信息并寻找逻辑",strength:"你重视思考的质量，不急着被表面结论说服。面对复杂情况时，你往往愿意先厘清事实，再决定下一步。",practice:"每周挑一个现实问题，写下事实、假设、证据和自己的结论。"},
+ {verb:"设定目标、开始行动并持续推进",strength:"你有把念头变成现实的倾向。比起反复空想，你更愿意迈出第一步，在实践中获得反馈、积累经验。",practice:"把一个重要目标拆成可在七天内完成的小任务，并明确完成标准。"},
+ {verb:"表达想法、创造作品并形成个人风格",strength:"你不满足于照搬现成答案，愿意寻找自己的表达方式。你能把观察、情绪或灵感转化为有辨识度的想法。",practice:"每周留下一个作品或表达成果，不必完美，但要真实地完成。"},
+ {verb:"理解他人、建立合作并传递善意",strength:"你能留意人与人之间的感受和连接。你带来的价值不只在于完成任务，也在于让合作更顺畅、让身边的人感到被理解。",practice:"主动和一位值得交流的人深入沟通，并练习清楚表达自己的需要。"},
+ {verb:"调整节奏、面对挫折并重新出发",strength:"你具备从变化中恢复、重新整理方向的潜力。坚韧并不意味着永远不累，而是懂得照顾自己后继续向前。",practice:"记录一次近期挫折：发生了什么、学到了什么、下一次准备怎样应对。"}
+];
+const bioDetails={
+"阿尔伯特·爱因斯坦":"爱因斯坦以相对论改变了现代物理学。1905年，他发表关于光电效应、布朗运动和狭义相对论等重要论文；此后又建立广义相对论，重新描绘了引力、时间与空间的关系。他的道路并非一开始就被所有人理解，但他始终保持对自然规律的好奇，敢于质疑直觉与权威，也愿意长时间独立思考。他的创造力来自想象，更来自严密推理与持续求证。",
+"玛丽·居里":"玛丽·居里是放射性研究的重要开拓者。她与皮埃尔·居里共同研究放射性现象，发现钋和镭，并推动相关科学研究发展。她是首位获得诺贝尔奖的女性，也是迄今少数在两个不同科学领域获得诺贝尔奖的人之一。她的研究环境艰苦，实验过程漫长，却以严谨、专注和坚韧坚持探索。她的成就提醒人们，真正的突破往往来自长期积累，而不是一时灵感。",
+"列奥纳多·达·芬奇":"达·芬奇是文艺复兴时期极具代表性的艺术家与思想探索者。《蒙娜丽莎》和《最后的晚餐》展现了他对人物、光影和空间的深刻观察；他的笔记还涉及解剖、工程、水利、机械与自然科学。他习惯跨越学科边界，把绘画训练出的观察力带入对身体和自然的研究。他的许多构想未能在当时实现，但这种广泛好奇、持续记录和跨领域联想，构成了他独特的创造方式。",
+"艾达·洛夫莱斯":"艾达·洛夫莱斯因对查尔斯·巴贝奇分析机的研究而被后世广泛视为早期计算思想的重要先驱。她在相关笔记中描述了机器处理伯努利数的步骤，也敏锐地意识到，若以符号表示信息，计算机器的用途可能超越数字运算。她将数学训练与想象力结合，既关注严谨步骤，也能看到技术尚未实现的潜能。她的故事体现了逻辑能力与远见并不冲突，理性同样可以为创造打开空间。",
+"简·古道尔":"简·古道尔长期在坦桑尼亚贡贝开展黑猩猩野外观察。她记录到黑猩猩使用工具、复杂社交关系等行为，改变了人们对灵长类动物的认识。她的研究强调耐心观察、尊重个体和长期投入，后来又将大量精力用于野生动物保护与环境教育。她并非只满足于发表发现，还努力让科学知识转化为公众行动。她的经历展现了好奇心、同理心与持久行动结合时所能产生的影响。",
+"卡尔·萨根":"卡尔·萨根是天文学家、行星科学家与杰出的科学传播者。他参与行星探索相关研究，并通过《宇宙》等作品，把行星、恒星和生命起源等复杂议题讲给大众。他擅长用清晰语言连接科学证据与人类想象，既对宇宙的宏大保持敬畏，也强调批判性思考和证据意识。他的影响力不仅来自专业研究，也来自让更多普通人愿意抬头仰望星空、主动理解科学的表达能力。",
+"史蒂夫·乔布斯":"史蒂夫·乔布斯是苹果公司的联合创始人之一，参与推动个人电脑、数字音乐设备、智能手机和动画电影产业的发展。他对产品体验、设计细节和技术整合有极高要求，善于从用户视角重新思考产品应该是什么样子。他的职业经历也有起伏，包括离开自己创立的公司后再度回归。他的故事既体现了愿景、审美与执行力，也提醒人们：创新需要团队协作、持续迭代，以及把宏大想法落实为具体产品的能力。",
+"萨提亚·纳德拉":"萨提亚·纳德拉自2014年起担任微软首席执行官，推动公司更加重视云计算、人工智能和跨平台服务。他倡导成长型思维，强调同理心、学习文化与团队协作，鼓励组织从“证明自己正确”转向“持续学习和创造价值”。他的管理风格并非只追求速度，也重视倾听用户、理解团队和适应变化。他的经历说明，领导力不仅是制定方向，也包括让不同的人愿意共同成长、共同完成长期目标。",
+"奥普拉·温弗瑞":"奥普拉·温弗瑞是美国知名主持人、制作人与媒体企业家。她通过长期电视访谈节目，让普通人的经历、情感和社会议题进入公共视野，并建立了具有广泛影响力的媒体事业。她擅长倾听、提问和营造坦诚交流的氛围，也将影响力投入教育与公益项目。她的成功不仅来自表达能力，还来自对受众需求的理解，以及把个人故事转化为连接他人的力量。她展现了温度、韧性与沟通能力如何成为长期影响力的来源。",
+"华特·迪士尼":"华特·迪士尼是动画与娱乐产业的重要创新者。他与团队创作了米老鼠等经典形象，推动动画电影、主题乐园和综合娱乐体验的发展。他不仅有丰富想象力，也重视把故事、技术、设计和商业组织起来，让创意成为可持续的作品与体验。创作道路中，他经历过资金、制作和经营上的困难，却不断尝试新的表达形式。他的经历说明，想象力若能与团队合作、项目管理和持续实践结合，就有机会影响许多人的生活。",
+"宫崎骏":"宫崎骏是日本动画导演与编剧，参与创立吉卜力工作室，创作了《龙猫》《千与千寻》《幽灵公主》等作品。他的电影常以细腻的人物关系、丰富的自然意象和不简单化的善恶观打动观众。他关注成长、环境、战争与日常生活中的温柔力量，创作中对手绘细节和叙事品质有很高要求。他的作品提醒人们，创造力不仅是奇观，也可以来自对普通生活、自然和人心的认真观察。",
+"弗里达·卡罗":"弗里达·卡罗是墨西哥画家，以大量自画像和鲜明的视觉语言闻名。她将个人经历、身体痛苦、文化身份与情感体验融入作品，形成强烈而独特的艺术表达。她的绘画并不回避脆弱和矛盾，而是把复杂经验转化为可被观看、思考和讨论的图像。她的艺术影响力来自真实、勇敢与高度个人化的表达，也说明创造力可以帮助人们重新理解自身经历，并形成独立的声音。",
+"玛雅·安吉洛":"玛雅·安吉洛是美国诗人、作家与社会活动者，代表作包括回忆录《我知道笼中鸟为何歌唱》。她以诗歌、演讲和写作探讨尊严、身份、自由与希望，文字兼具力量与温度。她经历过人生中的艰难阶段，却持续通过创作和公共表达支持他人、鼓舞读者。她的作品让个人记忆与更广泛的人类经验产生连接，展现了语言不仅能描述世界，也能帮助人们重新获得力量。",
+"威廉·莎士比亚":"威廉·莎士比亚是英国文学史上最具影响力的剧作家与诗人之一，创作了《哈姆雷特》《麦克白》《罗密欧与朱丽叶》等作品。他的戏剧深入描绘野心、嫉妒、爱情、权力和犹豫等复杂人性，人物并非简单的好人与坏人，而常常在矛盾中做出选择。他善于观察社会关系与情绪变化，并以富有节奏和想象力的语言呈现出来。他的作品历经数百年仍被不断改编，体现了对人性的敏锐洞察。",
+"阿加莎·克里斯蒂":"阿加莎·克里斯蒂是英国侦探小说家，创作了赫尔克里·波洛和马普尔小姐等经典侦探形象，代表作包括《东方快车谋杀案》和《无人生还》。她善于设计线索、误导读者并在结尾完成严密反转，让观察、推理和叙事彼此扣合。她的创作显示出对细节的敏锐、对结构的掌控，以及持续打磨故事的耐心。她证明了缜密思考也可以充满趣味，逻辑不仅用于解题，也能创造令人着迷的体验。",
+"大卫·爱登堡":"大卫·爱登堡是英国自然纪录片制作人与博物学传播者，参与制作《生命》等系列纪录片。他通过长期拍摄和讲述，让观众看见地球生态系统的复杂、多样与脆弱，也持续关注生物多样性和环境保护。他的表达平和而准确，善于把科学知识融入生动故事，让遥远的自然世界变得可理解、可感受。他的职业生涯体现了长期观察、知识积累和公共传播的力量，也鼓励人们以敬畏之心看待自然。",
+"塞雷娜·威廉姆斯":"塞雷娜·威廉姆斯是网球史上最杰出的运动员之一，赢得多项大满贯单打冠军，并长期保持顶尖竞技水平。她以强劲的发球、进攻能力和关键时刻的竞争意志著称，也在职业生涯中面对伤病、质疑与外界压力。她不仅追求个人成绩，也持续推动女性运动员获得更多关注与尊重。她的经历体现了系统训练、自我要求和面对挫折继续投入的力量，同时也说明成功可以与自我表达和社会影响并行。",
+"梅西":"莱昂内尔·梅西是阿根廷足球运动员，以细腻的控球、快速决策、创造机会和团队配合闻名。他在巴塞罗那、巴黎圣日耳曼、迈阿密国际及阿根廷国家队留下重要成绩，并带领阿根廷赢得2022年世界杯。他的比赛风格常显得从容，却建立在长期训练、敏锐观察和对空间的快速判断之上。他的经历说明，天赋需要不断打磨，而个人能力真正发挥价值时，也离不开团队信任与协作。",
+"羽生结弦":"羽生结弦是日本花样滑冰运动员，曾连续获得两届冬奥会男子单人滑冠军。他以高难度技术、细腻的音乐表达和严谨的训练态度受到关注，也在伤病与竞技压力中不断调整自己的目标。他将技术完成度与艺术表现结合，让每次表演都具有鲜明叙事感。他的经历体现了自律、审美与韧性并存的可能，也提醒人们，真正的进步既需要追求卓越，也需要在变化中照顾身体、调整节奏。",
+"泰勒·斯威夫特":"泰勒·斯威夫特是创作歌手，以叙事性歌词、鲜明的音乐风格和持续的艺术转型闻名。她从乡村音乐起步，逐渐拓展至流行、民谣等不同风格，并通过专辑创作、巡演和与听众的交流建立广泛影响力。她擅长把个人经历转化为具体故事，让听众在作品中找到情感共鸣。她的职业发展体现了表达能力、勤奋创作、主动掌握作品方向与持续更新自我的价值。",
+"基努·里维斯":"基努·里维斯是加拿大演员，因《黑客帝国》《疾速追杀》等作品为观众熟悉。他能够在不同类型角色之间切换，也以相对低调的公众形象受到关注。关于他的公众故事常强调谦逊、尊重合作伙伴和面对人生变化的平和态度。银幕之外的形象不应被简单神化，但他的职业经历确实展现了长期投入、适应变化和认真对待合作的价值。温和并不等于缺乏力量，稳定也可以成为一种令人信赖的特质。",
+"简·奥斯汀":"简·奥斯汀是英国小说家，代表作包括《傲慢与偏见》《理智与情感》和《爱玛》。她以敏锐的观察和机智的叙述描绘家庭、婚恋、阶层与日常社交，能够从细微对话中揭示人物动机和社会规则。她的作品看似写日常生活，却包含对独立判断、经济处境和女性选择的细致思考。她的创作体现了观察力、幽默感与结构能力，也说明洞察复杂世界不一定需要宏大场面。",
+"尼古拉·特斯拉":"尼古拉·特斯拉是发明家与电气工程师，在交流电系统及相关电力技术发展中作出重要贡献。他拥有丰富的工程想象力，善于在脑海中构想装置运行方式，并持续探索电力传输与电磁现象。他的职业道路也经历过商业合作、资金和专利争议等复杂问题。特斯拉的故事既展现了大胆设想与技术创造，也提醒人们，创新要走向现实，还需要实验验证、团队协作和可持续的实践条件。",
+"米歇尔·奥巴马":"米歇尔·奥巴马是律师、作家与公共倡导者，曾担任美国第一夫人。她关注教育、青年发展、健康生活和女性成长，通过演讲、写作及倡议项目推动公众参与。她善于把个人经历转化为容易理解的表达，强调教育、自我价值和社区支持。她的影响力来自清晰沟通、持续投入与对普通人处境的关注。她展现了个人成长与公共贡献可以相互促进，也说明领导力可以建立在真诚、合作与责任感之上。"
+};
+const encouragements=[
+"你不必复制任何人的人生。你已经拥有自己的观察方式、节奏和潜力。把好奇留给世界，把耐心留给成长，把行动留给真正重要的目标。未来不会因为你今天还没准备好就关闭大门；只要持续向前，你会逐渐走出属于自己的路。",
+"请记住，优势不是用来证明自己比别人特别，而是用来创造更好的生活。允许自己有不擅长的部分，也别低估那些你一直在坚持的小事。慢慢积累，认真选择，你会比想象中走得更远。",
+"你的人生不需要一份标准答案。真正值得期待的，是你在一次次选择中逐渐看清自己，并有勇气为选择负责。愿你既有探索远方的好奇，也有把脚下事情做好的一份笃定。"
+];
+function makeMainBio(person, profile){
+ const base=bioDetails[person[0]] || person[4];
+ const top=profile.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v).slice(0,2);
+ const traitNames=top.map(x=>dims[x.i]);
+ const bridge=`从这份测试呈现的倾向看，你与${person[0]}的连接点，可能体现在${traitNames[0]}和${traitNames[1]}上。你们未必拥有相同的经历或能力，但在面对未知、处理问题或表达想法时，可能有相近的偏好。`;
+ const ending="这份匹配不是对你未来的限定，也不是说你必须达到他的成就。它更像一面参照镜：借由一个真实人物的经历，看见自己已经拥有的倾向，以及仍然可以主动培养的能力。";
+ return base+bridge+ending;
+}
+function secondaryBio(person, profile){
+ const top=profile.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v).slice(0,2);
+ const reason=`你的${dims[top[0].i]}与${dims[top[1].i]}倾向，和这位人物呈现出一些呼应。`;
+ return `${person[4]}${reason}`;
+}
+function buildPersonality(top, profile){
+ const order=profile.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v), a=order[0], b=order[1], low=order[5];
+ const openers=[
+  `你给人的感觉，可能是一个愿意为生活留出空间的人。${dimActions[a.i].strength}`,
+  `你的答案里有一种值得珍惜的特质：你不会只用单一方式理解世界。${dimActions[a.i].strength}`,
+  `你身上比较鲜明的，不只是某项能力，而是一种面对生活的方式。${dimActions[a.i].strength}`,
+  `如果把你的选择连起来看，会发现你有自己的判断节奏。${dimActions[a.i].strength}`
+ ];
+ const middle=[
+  `与此同时，${dims[b.i]}也为你提供了另一种力量。${dimActions[b.i].strength}`,
+  `第二个突出的倾向是${dims[b.i]}，它让你的优势不只停留在一个方向：${dimActions[b.i].strength}`,
+  `而${dims[b.i]}则像你的另一条支撑线，帮助你把个人偏好转化为更丰富的行动：${dimActions[b.i].strength}`
+ ];
+ const praise=[
+  "你值得肯定的地方，是愿意用自己的方式回应问题，而不是机械地追随别人。这样的独立性很珍贵。",
+  "你不必时时表现得强大。愿意观察、思考、调整，本身就是一种成熟；那些安静积累的能力，也会在关键时刻发挥作用。",
+  "你的价值不只在于做成了多少事，也在于你如何看待世界、如何对待身边的人，以及如何一次次重新选择。"
+ ];
+ const caution=`可以继续留意的是，你目前相对不突出的维度为${dims[low.i]}。这不是缺点，也不意味着你做不到；它只是提示你，某些能力可能需要更有意识地练习。`;
+ return `${openers[(a.i+b.i)%openers.length]}<br><br>${middle[(a.i*2+b.i)%middle.length]}<br><br>${praise[(a.i+b.i+top.length)%praise.length]} ${caution}<br><br>你与${top[0].p[0]}、${top[1].p[0]}等人物原型的相似之处，是一组可供参考的性格线索，而不是命运结论。你可以保留已经适合自己的部分，也可以主动培养新的能力。真正有吸引力的个性，不是永远不变，而是既知道自己从哪里出发，也愿意继续成长。`;
+}
+function buildPlan(profile){
+ const order=profile.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v), first=order[0].i, second=order[1].i, low=order[5].i;
+ const firstPlan=dimActions[first].practice, secondPlan=dimActions[second].practice;
+ return `<strong>你的优势组合：${dims[first]} × ${dims[second]}</strong><br><br><strong>1. 把优势用在一个明确目标上。</strong><br>${dimActions[first].verb}，选择一个你愿意持续投入三个月的主题，不要同时铺开太多战线。<br><br><strong>2. 用第二项优势补全行动。</strong><br>${dimActions[second].verb}，让你的长处彼此配合，而不是各自孤立。<br><br><strong>3. 建立可见的成果。</strong><br>把目标拆成每周任务，留下作品、记录、项目进度或可复盘的结果。每两周回顾一次：哪些方法有效，哪些需要调整。<br><br><strong>4. 温和地练习相对薄弱的维度：${dims[low]}。</strong><br>${dimActions[low].practice}<br><br><strong>5. 给自己一个90天周期。</strong><br>第一个月建立节奏，第二个月持续实践，第三个月完成一个可以展示或分享的成果。成功不是一次性证明自己，而是逐渐建立可重复的能力。`;
+}
+function showResult(){
+ const r=calc();lastResult=r;const top=r.scored.slice(0,3),p=top[0].p;
+ const mainBio=makeMainBio(p,r.profile);
+ $("mainmatch").innerHTML=`<div class="avatar">${p[2]}</div><div class="match-label">主要匹配人物 · 第一名</div><h2>${p[0]}</h2><div class="subtitle">${p[1]} · ${top[0].sim.toFixed(0)}% 相似倾向</div><div class="traits">${p[5].split("、").map(x=>`<span class="trait">${x}</span>`).join("")}</div><p class="story"><strong>人物经历、性格与成就</strong><br>${mainBio}</p>`;
+ $("ranklist").innerHTML=top.slice(1).map((x,i)=>`<div class="rank" style="display:block"><div style="display:flex;align-items:center;gap:12px"><div class="ranknum">0${i+2}</div><div class="rankemoji">${x.p[2]}</div><div class="rankinfo"><b>${x.p[0]}</b><small>${x.p[1]}</small></div><div class="score">${x.sim.toFixed(0)}%</div></div><p class="story" style="margin:10px 0 0;font-size:14px">${secondaryBio(x.p,r.profile)}</p></div>`).join("");
+ $("dimensions").innerHTML=r.profile.map((v,i)=>`<div class="dimrow"><span>${dims[i]}</span><div class="track"><div class="fill" style="width:${v.toFixed(1)}%"></div></div><b>${Math.round(v)}</b></div>`).join("");
+ $("personality").innerHTML=buildPersonality(top,r.profile);
+ $("analysis").innerHTML=buildPlan(r.profile);
+ $("encouragement").innerHTML=encouragements[(top[0].i+top[1].i+top[2].i)%encouragements.length];
+ show("result");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("start").onclick=()=>{index=0;answers.fill(null);show("quiz");renderQ()};$("prev").onclick=()=>{if(index>0){index--;renderQ()}};$("next").onclick=()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;renderQ()}else showResult()};
+$("restart").onclick=()=>{index=0;answers.fill(null);show("quiz");renderQ();window.scrollTo({top:0,behavior:"smooth"})};
+$("copy").onclick=async()=>{if(!lastResult)return;const top=lastResult.scored.slice(0,3),lines=top.map((x,i)=>`${i+1}. ${x.p[0]}（${x.sim.toFixed(0)}%）`).join("\n");const txt=`我的灵魂名片\n\n${lines}\n\n主要人物介绍：\n${makeMainBio(top[0].p,lastResult.profile)}\n\n相似人物：\n${secondaryBio(top[1].p,lastResult.profile)}\n\n${secondaryBio(top[2].p,lastResult.profile)}\n\n六维倾向：${dims.map((d,i)=>d+" "+Math.round(lastResult.profile[i])).join(" / ")}\n\n个性分析：\n${$("personality").innerText}\n\n成功行动指南：\n${$("analysis").innerText}\n\n写给未来的你：\n${$("encouragement").innerText}\n\n本测试仅供娱乐与自我探索。`;try{await navigator.clipboard.writeText(txt);$("copy").textContent="已复制！";setTimeout(()=>$ ("copy").textContent="复制结果",1600)}catch(e){alert(txt)}};
+</script>
+</body></html>
